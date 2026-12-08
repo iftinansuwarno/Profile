@@ -1,128 +1,220 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iftinan Suwarno | Digital Learning Transformation</title>
+    <title>Iftinan Suwarno | Learning, Community & Creative Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lora:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; color: #1a202c; line-height: 1.6; }
-        h1, h2, h3 { font-family: 'Lora', serif; }
-        .section-title { border-bottom: 2px solid #edf2f7; padding-bottom: 0.5rem; margin-bottom: 1.5rem; color: #2d3748; text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.25rem; }
-        .card { border-left: 4px solid #3182ce; padding-left: 1.25rem; margin-bottom: 2.5rem; }
-        .exp-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
-        .date-tag { font-size: 0.875rem; color: #718096; font-weight: 500; }
-        /* CSS TAMBAHAN UNTUK TOMBOL RESEARCHGATE */
-        .btn-link { display: inline-flex; align-items: center; padding: 0.5rem 1rem; background-color: #ebf8ff; color: #2b6cb0; border-radius: 0.5rem; font-weight: 600; font-size: 0.875rem; transition: all 0.2s; text-decoration: none; }
-        .btn-link:hover { background-color: #bee3f8; transform: translateY(-1px); }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #3f2e36;
+            background-color: #fff8fa;
+            background-image: radial-gradient(#f9d8e3 1px, transparent 1px);
+            background-size: 24px 24px;
+            line-height: 1.65;
+        }
+        h1, h2, h3 {
+            font-family: 'Fraunces', serif;
+            color: #4a2335;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px dashed #f5c2d4;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            color: #831843;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            background-color: #ec4899;
+            flex-shrink: 0;
+        }
+        .card {
+            border-left: 3px solid #f472b6;
+            padding-left: 1.25rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(90deg, rgba(253, 242, 248, 0.75) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 0 0.75rem 0.75rem 0;
+            padding-top: 0.35rem;
+            padding-bottom: 0.5rem;
+        }
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .date-tag {
+            font-size: 0.8rem;
+            color: #9d174d;
+            background-color: #fce7f3;
+            padding: 0.15rem 0.65rem;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: #fce7f3;
+            color: #9d174d;
+            border: 1px solid #f9a8d4;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .btn-link:hover {
+            background-color: #fbcfe8;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
-    <div class="max-w-4xl mx-auto px-6 py-12 md:py-20 bg-white shadow-sm">
-        
+<body class="text-rose-950">
+    <div class="max-w-4xl mx-auto px-6 py-10 md:py-16 bg-white/95 backdrop-blur-sm shadow-sm border border-pink-100 rounded-3xl my-8">
         <!-- Header & Summary -->
-        <header class="mb-16">
-            <h1 class="text-4xl md:text-5xl font-bold text-blue-900 mb-4">Iftinan Suwarno</h1>
-            <div class="flex flex-wrap gap-4 text-sm font-medium mb-8">
-                <a href="mailto:iazzahs1@jh.edu" class="text-blue-600 hover:underline">iazzahs1@jh.edu</a>
-                <span class="text-gray-300">|</span>
-                <a href="https://linkedin.com/in/iftinsr/" target="_blank" class="text-blue-600 hover:underline">LinkedIn</a>
-                <span class="text-gray-300">|</span>
-                <a href="https://github.com/iftinansuwarno" target="_blank" class="text-blue-600 hover:underline">GitHub</a>
-                <span class="text-gray-300">|</span>
-                <a href="https://www.researchgate.net/profile/Iftinan-R-Azzah-S-2/research" target="_blank" class="text-blue-600 hover:underline">ResearchGate</a>
+        <header class="mb-14 relative">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider bg-pink-100 text-pink-800 px-3 py-1 rounded-full mb-4">
+                <span>✦</span> Learning Design · Community &amp; Projects
             </div>
-            <p class="text-lg text-gray-700 italic border-l-4 border-blue-200 pl-4">
-                Master’s student at Johns Hopkins with experience in digital learning transformation. From leading student associations to engineering AI curriculum mapping, I specialize in creating scalable, inclusive, and data-driven educational solutions.
+            <h1 class="text-4xl md:text-5xl font-bold text-pink-950 mb-3">Iftinan Suwarno</h1>
+            <div class="flex flex-wrap gap-4 text-sm font-medium mb-6">
+                <a href="mailto:iazzahs1@jh.edu" class="text-pink-700 hover:text-pink-900 hover:underline">iazzahs1@jh.edu</a>
+                <span class="text-pink-300">•</span>
+                <a href="https://github.com/iftinansuwarno" target="_blank" class="text-pink-700 hover:text-pink-900 hover:underline">GitHub</a>
+                <span class="text-pink-300">•</span>
+                <a href="https://www.researchgate.net/profile/Iftinan-R-Azzah-S-2/research" target="_blank" class="text-pink-700 hover:text-pink-900 hover:underline">ResearchGate</a>
+            </div>
+            <p class="text-base md:text-lg text-rose-900/85 bg-pink-50/70 border-l-4 border-pink-400 rounded-r-2xl p-4">
+                Educator, instructional designer, and community organizer bridging digital learning, creative outreach, budget stewardship, and inclusive program design.
             </p>
         </header>
 
         <!-- Work Experience -->
-        <section class="mb-16">
+        <section class="mb-14">
             <h2 class="section-title">Work Experience</h2>
             <div class="card">
                 <div class="exp-header">
                     <h3 class="text-xl font-bold">Instructional Design Intern</h3>
-                    <span class="date-tag">Sep 2025 – April 2026</span>
+                    <span class="date-tag">Sep 2025 – Apr 2026</span>
                 </div>
-                <p class="text-blue-700 font-semibold italic">Johns Hopkins University (IRC)</p>
-                <ul class="list-disc ml-5 mt-3 text-sm space-y-2 text-gray-700">
+                <p class="text-pink-700 font-semibold text-sm mt-0.5">Johns Hopkins University (IRC)</p>
+                <ul class="list-disc ml-5 mt-2.5 text-sm space-y-1.5 text-rose-900/85">
                     <li>Architected a centralized Knowledge Base for Agentic AI by synthesizing 50+ academic journals.</li>
-                    <li>Converted 100% of instructional workflows into AI-ready, RAG-optimized data structures.</li>
-                    <li>Standardized AI curriculum mapping by aligning 100% of PLOs, CLOs, and MLOs.</li>
-                    <li>Achieved 100% adherence to ADA accessibility and Canvas LMS standards.</li>
+                    <li>Converted instructional workflows into RAG-optimized data structures and aligned curriculum outcomes.</li>
+                    <li>Supported accessibility and Canvas LMS alignment across learning modules.</li>
                 </ul>
             </div>
             <div class="card">
                 <div class="exp-header">
                     <h3 class="text-xl font-bold">Student Intern</h3>
-                    <span class="date-tag">Jan 2025 – July 2025</span>
+                    <span class="date-tag">Jan 2025 – Jul 2025</span>
                 </div>
-                <p class="text-blue-700 font-semibold italic">Blue Hatchling - Baltimore, MD</p>
-                <ul class="list-disc ml-5 mt-3 text-sm space-y-2 text-gray-700">
-                    <li>Secured funding by identifying 15+ grant opportunities.</li>
-                    <li>Optimized donor management via Salesforce for 100% of partners.</li>
-                    <li>Synthesized 100% of project milestones into visual reports.</li>
+                <p class="text-pink-700 font-semibold text-sm mt-0.5">Blue Hatchling · Baltimore, MD</p>
+                <ul class="list-disc ml-5 mt-2.5 text-sm space-y-1.5 text-rose-900/85">
+                    <li>Identified grant opportunities to support funding initiatives and partner outreach.</li>
+                    <li>Organized partner records and synthesized project milestones into visual summaries.</li>
                 </ul>
             </div>
             <div class="card">
                 <div class="exp-header">
                     <h3 class="text-xl font-bold">Master Teacher</h3>
-                    <span class="date-tag">Aug 2022 - Dec 2024</span>
+                    <span class="date-tag">Aug 2022 – Dec 2024</span>
                 </div>
-                <p class="text-blue-700 font-semibold italic">Brain Academy By Ruangguru</p>
-                <ul class="list-disc ml-5 mt-3 text-sm space-y-2 text-gray-700">
-                    <li>Boosted student growth scores by 25% on average.</li>
-                    <li>Facilitated soft-skill development forums for 200+ participants.</li>
+                <p class="text-pink-700 font-semibold text-sm mt-0.5">Brain Academy By Ruangguru</p>
+                <ul class="list-disc ml-5 mt-2.5 text-sm space-y-1.5 text-rose-900/85">
+                    <li>Guided learners across school levels and improved average growth scores by 25%.</li>
+                    <li>Facilitated soft-skill workshops and student engagement sessions.</li>
                 </ul>
             </div>
         </section>
 
-        <!-- Volunteer -->
-        <section class="mb-16">
-            <h2 class="section-title">Volunteering & Leadership</h2>
+        <!-- Volunteering & Leadership -->
+        <section class="mb-14">
+            <h2 class="section-title">Volunteering &amp; Community</h2>
             <div class="card">
-                <h3 class="text-lg font-bold">Head of Students Association (LPDP Southeast US)</h3>
-                <p class="text-sm text-gray-500 mb-2">Sep 2025 - Present</p>
-                <p class="text-sm text-gray-700">Empowered students in coastal villages through career seminars and mentorship.</p>
+                <div class="exp-header">
+                    <h3 class="text-lg font-bold">PK-247 Cimpago Social Project &amp; LPDP Community</h3>
+                    <span class="date-tag">Dec 2024 – Present</span>
+                </div>
+                <p class="text-pink-700 font-semibold text-sm mt-0.5">Wakil Koordinator Konseptor &amp; Bendahara · Rumah Belajar Merah Putih</p>
+                <p class="text-sm text-rose-900/85 mt-2">
+                    Co-conceptualized and managed a Rp 8,841,388 community workshop in Cilincing, North Jakarta—combining career &amp; health talks, aspiration painting, book donations, outreach documentation, and stakeholder coordination.
+                </p>
+            </div>
+        </section>
+
+        <!-- Portfolio Projects -->
+        <section class="mb-14">
+            <h2 class="section-title">Portfolio Projects</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <a href="https://github.com/iftinansuwarno/pk247-cimpago-social-project" target="_blank" class="p-4 bg-pink-50/60 border border-pink-200 rounded-2xl hover:bg-pink-100/70 hover:border-pink-300 transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="font-bold text-pink-950">PK-247 Cimpago Social Project →</h3>
+                        <span class="text-[11px] font-semibold bg-white text-pink-700 px-2 py-0.5 rounded-full border border-pink-200">NGO &amp; Workshop</span>
+                    </div>
+                    <p class="text-xs text-rose-900/80">Community workshop, Rp 8.84M budget tracking, campaign outreach, documentation, and stakeholder support.</p>
+                </a>
+                <a href="https://github.com/iftinansuwarno/Agentic-LXD-Framework" target="_blank" class="p-4 bg-pink-50/60 border border-pink-200 rounded-2xl hover:bg-pink-100/70 hover:border-pink-300 transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="font-bold text-pink-950">Agentic LXD Framework →</h3>
+                        <span class="text-[11px] font-semibold bg-white text-pink-700 px-2 py-0.5 rounded-full border border-pink-200">Learning AI</span>
+                    </div>
+                    <p class="text-xs text-rose-900/80">AI-ready data structures, RAG optimization, and curriculum alignment workflows.</p>
+                </a>
+                <a href="https://github.com/iftinansuwarno/ChatGPT-Assisted-PBL" target="_blank" class="p-4 bg-pink-50/60 border border-pink-200 rounded-2xl hover:bg-pink-100/70 hover:border-pink-300 transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="font-bold text-pink-950">ChatGPT-Assisted PBL →</h3>
+                        <span class="text-[11px] font-semibold bg-white text-pink-700 px-2 py-0.5 rounded-full border border-pink-200">Pedagogy</span>
+                    </div>
+                    <p class="text-xs text-rose-900/80">Human-in-the-loop problem-based learning module and ethical AI guide.</p>
+                </a>
+                <a href="https://github.com/iftinansuwarno/resume-optimizer-ai" target="_blank" class="p-4 bg-pink-50/60 border border-pink-200 rounded-2xl hover:bg-pink-100/70 hover:border-pink-300 transition">
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="font-bold text-pink-950">Resume Optimizer AI →</h3>
+                        <span class="text-[11px] font-semibold bg-white text-pink-700 px-2 py-0.5 rounded-full border border-pink-200">Career Tool</span>
+                    </div>
+                    <p class="text-xs text-rose-900/80">Career assistant aligning resume highlights with target role descriptions.</p>
+                </a>
             </div>
         </section>
 
         <!-- Education -->
-        <section class="mb-16">
+        <section class="mb-14">
             <h2 class="section-title">Education</h2>
-            <div class="space-y-4">
-                <div>
-                    <div class="flex justify-between font-bold text-blue-900">
-                        <span>Johns Hopkins University</span>
-                        <span>GPA: 3.94/4.00</span>
-                    </div>
-                    <p class="text-sm">MS in Education (Expected May 2026)</p>
+            <div class="bg-pink-50/60 border border-pink-100 rounded-2xl p-4">
+                <div class="flex justify-between items-baseline flex-wrap gap-2 font-bold text-pink-950">
+                    <span>Johns Hopkins University</span>
+                    <span class="text-sm text-pink-700">GPA: 3.94/4.00</span>
                 </div>
+                <p class="text-sm text-rose-900/80 mt-0.5">MS in Education (ITGL / TEFL)</p>
             </div>
         </section>
 
-        <!-- Publication Section -->
-        <section class="mb-16">
+        <!-- Academic Publications -->
+        <section class="mb-12">
             <h2 class="section-title">Academic Publications</h2>
-            <div class="bg-blue-50 p-6 rounded-lg border border-blue-100 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-sm text-gray-600">Access full-text research papers, including ChatGPT-Assisted PBL studies.</p>
-                <a href="https://www.researchgate.net/profile/Iftinan-R-Azzah-S-2/research" target="_blank" class="btn-link">View ResearchGate ↗</a>
+            <div class="bg-pink-50 p-5 rounded-2xl border border-pink-200 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-rose-900/85">Read published research papers, including ChatGPT-Assisted PBL and classroom learning studies.</p>
+                <a href="https://www.researchgate.net/profile/Iftinan-R-Azzah-S-2/research" target="_blank" class="btn-link shrink-0">View ResearchGate ↗</a>
             </div>
         </section>
 
-        <!-- Projects Link -->
-        <section class="mb-16 bg-blue-50 p-6 rounded-lg border border-blue-100">
-            <h2 class="text-xl font-bold text-blue-900 mb-4 text-center">Explore Technical Projects</h2>
-            <div class="flex justify-center gap-6">
-                <a href="https://github.com/iftinansuwarno/Agentic-LXD-Framework" class="text-blue-600 font-bold hover:underline">Agentic LXD Framework →</a>
-                <a href="https://github.com/iftinansuwarno/ChatGPT-Assisted-PBL" class="text-blue-600 font-bold hover:underline">ChatGPT-Assisted PBL →</a>
-            </div>
-        </section>
-
-        <footer class="text-center pt-8 border-t border-gray-200 text-xs text-gray-400">
-            &copy; 2026 Iftinan Suwarno | Baltimore, MD
+        <footer class="text-center pt-6 border-t border-pink-100 text-xs text-pink-700/70">
+            <span>✦</span> &copy; 2026 Iftinan Suwarno · Made with care &amp; Tailwind CSS <span>✦</span>
         </footer>
     </div>
 </body>

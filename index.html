@@ -81,6 +81,13 @@
             background-color: #fbcfe8;
             transform: translateY(-1px);
         }
+        #calicoCanvas {
+            display: block;
+            width: 100%;
+            height: 150px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
     </style>
 </head>
 <body class="text-rose-950">
@@ -92,7 +99,7 @@
             </div>
             <h1 class="text-4xl md:text-5xl font-bold text-pink-950 mb-3">Iftinan R Azzah S</h1>
             <div class="flex flex-wrap gap-4 text-sm font-medium mb-6">
-                <a href="mailto:iazzahs1@jh.edu" class="text-pink-700 hover:text-pink-900 hover:underline">iftinansuwarno@gmail.com</a>
+                <a href="mailto:iftinansuwarno@gmail.com" class="text-pink-700 hover:text-pink-900 hover:underline">iftinansuwarno@gmail.com</a>
                 <span class="text-pink-300">•</span>
                 <a href="https://github.com/iftinansuwarno" target="_blank" class="text-pink-700 hover:text-pink-900 hover:underline">GitHub</a>
                 <span class="text-pink-300">•</span>
@@ -102,7 +109,22 @@
                 Educator, instructional designer, and community organizer bridging digital learning, creative outreach, budget stewardship, and inclusive program design.
             </p>
         </header>
-
+<section class="mb-14 bg-gradient-to-b from-pink-50/90 to-rose-50/40 border border-pink-200 rounded-2xl p-4 shadow-2xs">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-pink-900">🐾 Calico Study Break</span>
+                    <span class="text-xs text-pink-700/80 hidden sm:inline">· Press <strong>Space</strong> or <strong>Tap</strong> to jump!</span>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-semibold text-pink-800">
+                    <span>Best: <strong id="hiScore">000</strong></span>
+                    <span class="bg-white border border-pink-200 px-2.5 py-0.5 rounded-full">Score: <strong id="curScore">000</strong></span>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl border border-pink-100 overflow-hidden relative">
+                <canvas id="calicoCanvas" width="760" height="150"></canvas>
+            </div>
+            <p class="text-[11px] text-pink-700/75 mt-1.5 text-center sm:hidden">Tap anywhere on the game box to make Calico jump!</p>
+        </section>
         <!-- Work Experience -->
         <section class="mb-14">
             <h2 class="section-title">Work Experience</h2>
@@ -213,5 +235,323 @@
             <span>✦</span> &copy; 2026 Iftinan R Azzah S · Made with care &amp; Tailwind CSS <span>✦</span>
         </footer>
     </div>
+<script>
+        (function () {
+            const canvas = document.getElementById('calicoCanvas');
+            const ctx = canvas.getContext('2d');
+            const curScoreEl = document.getElementById('curScore');
+            const hiScoreEl = document.getElementById('hiScore');
+
+            const GROUND_Y = 122;
+            let state = 'idle';
+            let score = 0;
+            let hiScore = Number(localStorage.getItem('calico_hi_score') || 0);
+            hiScoreEl.textContent = String(hiScore).padStart(3, '0');
+
+            let speed = 4.6;
+            let frame = 0;
+            let spawnTimer = 70;
+            let obstacles = [];
+            let clouds = [
+                { x: 140, y: 30, w: 36 },
+                { x: 420, y: 22, w: 46 },
+                { x: 650, y: 35, w: 32 }
+            ];
+
+            const cat = {
+                x: 68,
+                y: GROUND_Y - 34,
+                w: 36,
+                h: 34,
+                vy: 0,
+                gravity: 0.62,
+                jumpPower: -11.4,
+                grounded: true
+            };
+
+            function resetGame() {
+                score = 0;
+                speed = 4.6;
+                frame = 0;
+                spawnTimer = 65;
+                obstacles = [];
+                cat.y = GROUND_Y - cat.h;
+                cat.vy = 0;
+                cat.grounded = true;
+                state = 'running';
+            }
+
+            function handleAction(e) {
+                if (e && e.type === 'keydown') {
+                    if (e.code !== 'Space' && e.code !== 'ArrowUp') return;
+                    if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+                    e.preventDefault();
+                }
+                if (state === 'idle' || state === 'gameover') {
+                    resetGame();
+                    cat.vy = cat.jumpPower;
+                    cat.grounded = false;
+                } else if (state === 'running' && cat.grounded) {
+                    cat.vy = cat.jumpPower;
+                    cat.grounded = false;
+                }
+            }
+
+            window.addEventListener('keydown', handleAction);
+            canvas.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                handleAction();
+            });
+
+            function drawCloud(c) {
+                ctx.fillStyle = '#fce7f3';
+                ctx.beginPath();
+                ctx.roundRect(c.x, c.y, c.w, 10, 6);
+                ctx.roundRect(c.x + 8, c.y - 5, c.w * 0.55, 10, 6);
+                ctx.fill();
+            }
+
+            function drawCalicoCat(x, y, isRunning, tick) {
+                const bob = isRunning && cat.grounded ? Math.sin(tick * 0.35) * 1.5 : 0;
+                const cy = y + bob;
+
+                const tailSwing = Math.sin(tick * 0.25) * 4;
+                ctx.strokeStyle = '#4a2c2a';
+                ctx.lineWidth = 4;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(x + 4, cy + 20);
+                ctx.quadraticCurveTo(x - 10, cy + 12 + tailSwing, x - 6, cy + 3 + tailSwing);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fffaf7';
+                ctx.strokeStyle = '#5c3a32';
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.roundRect(x + 3, cy + 12, 26, 18, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.arc(x + 12, cy + 19, 5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#4a2c2a';
+                ctx.beginPath();
+                ctx.arc(x + 20, cy + 22, 4, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#fffaf7';
+                ctx.beginPath();
+                ctx.roundRect(x + 15, cy + 2, 21, 18, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.moveTo(x + 17, cy + 4);
+                ctx.lineTo(x + 19, cy - 5);
+                ctx.lineTo(x + 24, cy + 3);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#4a2c2a';
+                ctx.beginPath();
+                ctx.moveTo(x + 28, cy + 3);
+                ctx.lineTo(x + 33, cy - 5);
+                ctx.lineTo(x + 35, cy + 4);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#f59e0b';
+                ctx.beginPath();
+                ctx.arc(x + 22, cy + 6, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#3b1f2b';
+                ctx.beginPath();
+                ctx.arc(x + 24, cy + 11, 1.5, 0, Math.PI * 2);
+                ctx.arc(x + 32, cy + 11, 1.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#f472b6';
+                ctx.beginPath();
+                ctx.arc(x + 22, cy + 14, 1.8, 0, Math.PI * 2);
+                ctx.arc(x + 34, cy + 14, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ec4899';
+                ctx.beginPath();
+                ctx.arc(x + 28.5, cy + 13, 1.3, 0, Math.PI * 2);
+                ctx.fill();
+
+                const stride = isRunning && cat.grounded ? Math.sin(tick * 0.45) * 3 : 0;
+                ctx.fillStyle = '#fffaf7';
+                ctx.beginPath();
+                ctx.roundRect(x + 7 + stride, cy + 27, 5, 7, 2.5);
+                ctx.roundRect(x + 21 - stride, cy + 27, 5, 7, 2.5);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            function drawObstacle(ob) {
+                if (ob.type === 'books') {
+                    const colors = ['#f472b6', '#fb7185', '#f59e0b'];
+                    for (let i = 0; i < ob.layers; i++) {
+                        const by = GROUND_Y - (i + 1) * 9;
+                        ctx.fillStyle = colors[i % colors.length];
+                        ctx.strokeStyle = '#831843';
+                        ctx.lineWidth = 1.2;
+                        ctx.beginPath();
+                        ctx.roundRect(ob.x, by, ob.w, 8, 2);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = '#fff';
+                        ctx.fillRect(ob.x + 3, by + 2.5, ob.w - 8, 3);
+                    }
+                } else {
+                    ctx.fillStyle = '#f9a8d4';
+                    ctx.strokeStyle = '#9d174d';
+                    ctx.lineWidth = 1.3;
+                    ctx.beginPath();
+                    ctx.moveTo(ob.x + 3, GROUND_Y - 14);
+                    ctx.lineTo(ob.x + ob.w - 3, GROUND_Y - 14);
+                    ctx.lineTo(ob.x + ob.w - 5, GROUND_Y);
+                    ctx.lineTo(ob.x + 5, GROUND_Y);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#34d399';
+                    ctx.beginPath();
+                    ctx.ellipse(ob.x + ob.w / 2 - 4, GROUND_Y - 19, 4, 7, -0.4, 0, Math.PI * 2);
+                    ctx.ellipse(ob.x + ob.w / 2 + 4, GROUND_Y - 19, 4, 7, 0.4, 0, Math.PI * 2);
+                    ctx.ellipse(ob.x + ob.w / 2, GROUND_Y - 22, 3.5, 7, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            function update() {
+                frame++;
+                clouds.forEach(c => {
+                    c.x -= state === 'running' ? speed * 0.22 : 0.3;
+                    if (c.x + c.w < 0) c.x = canvas.width + 20;
+                });
+
+                if (state === 'running') {
+                    cat.vy += cat.gravity;
+                    cat.y += cat.vy;
+                    if (cat.y >= GROUND_Y - cat.h) {
+                        cat.y = GROUND_Y - cat.h;
+                        cat.vy = 0;
+                        cat.grounded = true;
+                    }
+
+                    spawnTimer--;
+                    if (spawnTimer <= 0) {
+                        const isBooks = Math.random() > 0.45;
+                        const layers = isBooks ? (Math.random() > 0.5 ? 3 : 2) : 1;
+                        obstacles.push({
+                            type: isBooks ? 'books' : 'plant',
+                            x: canvas.width + 10,
+                            w: isBooks ? 26 : 22,
+                            h: isBooks ? layers * 9 : 26,
+                            layers
+                        });
+                        spawnTimer = Math.floor(62 + Math.random() * 48 - Math.min(speed * 2, 18));
+                    }
+
+                    for (let i = obstacles.length - 1; i >= 0; i--) {
+                        const ob = obstacles[i];
+                        ob.x -= speed;
+
+                        const pad = 6;
+                        const catLeft = cat.x + pad;
+                        const catRight = cat.x + cat.w - pad;
+                        const catBottom = cat.y + cat.h - 2;
+                        const obLeft = ob.x + 3;
+                        const obRight = ob.x + ob.w - 3;
+                        const obTop = GROUND_Y - ob.h + 3;
+
+                        if (catRight > obLeft && catLeft < obRight && catBottom > obTop) {
+                            state = 'gameover';
+                            if (score > hiScore) {
+                                hiScore = score;
+                                localStorage.setItem('calico_hi_score', String(hiScore));
+                                hiScoreEl.textContent = String(hiScore).padStart(3, '0');
+                            }
+                        }
+
+                        if (ob.x + ob.w < -10) {
+                            obstacles.splice(i, 1);
+                        }
+                    }
+
+                    if (frame % 6 === 0) {
+                        score++;
+                        curScoreEl.textContent = String(score).padStart(3, '0');
+                        if (score % 100 === 0 && speed < 8.5) {
+                            speed += 0.35;
+                        }
+                    }
+                }
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                clouds.forEach(drawCloud);
+
+                ctx.strokeStyle = '#f9a8d4';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, GROUND_Y);
+                ctx.lineTo(canvas.width, GROUND_Y);
+                ctx.stroke();
+
+                ctx.fillStyle = '#fbcfe8';
+                for (let gx = 20; gx < canvas.width; gx += 48) {
+                    const offset = state === 'running' ? (frame * speed) % 48 : 0;
+                    ctx.fillRect(gx - offset, GROUND_Y + 6, 8, 2);
+                }
+
+                obstacles.forEach(drawObstacle);
+                drawCalicoCat(cat.x, cat.y, state === 'running', frame);
+
+                if (state === 'idle') {
+                    ctx.fillStyle = '#9d174d';
+                    ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Press Space or Tap to start jumping with Calico! 🐾', canvas.width / 2, 64);
+                } else if (state === 'gameover') {
+                    ctx.fillStyle = 'rgba(255, 248, 250, 0.82)';
+                    ctx.fillRect(canvas.width / 2 - 155, 34, 310, 56);
+                    ctx.strokeStyle = '#f472b6';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(canvas.width / 2 - 155, 34, 310, 56);
+
+                    ctx.fillStyle = '#831843';
+                    ctx.font = '700 14px "Fraunces", serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Meow! Oops, tripped on a book 📚', canvas.width / 2, 57);
+
+                    ctx.fillStyle = '#be185d';
+                    ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText('Press Space or Tap to play again', canvas.width / 2, 76);
+                }
+            }
+
+            function loop() {
+                update();
+                render();
+                requestAnimationFrame(loop);
+            }
+
+            loop();
+        })();
+    </script>  
 </body>
 </html>
